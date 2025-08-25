@@ -1,0 +1,107 @@
+<div class="min-h-screen flex items-center justify-center p-4 bg-gray-100">
+    <div class="w-full max-w-5xl shadow-2xl/40 border-0 overflow-hidden rounded-xl bg-white">
+        <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[600px]">
+
+            <!-- Sección izquierda - Formulario -->
+            <div class="p-8 lg:p-12 bg-white flex flex-col justify-center">
+
+                <!-- Logo -->
+                <div class="flex justify-center mb-2">
+                    <img src="zapopan1.png" alt="Logotipo" class="w-50 h-20 object-contain rounded-xl" />
+                </div>
+
+                <!-- Texto -->
+                <div class="text-center mb-5">
+                    <h1 class="text-xl font-bold text-gray-700">SISTEMA INTEGRAL DE TRÁMITES ZAPOPAN (SITZ)</h1>
+                    <p class="text-xl tracking-wider text-gray-400 font-medium">
+
+                    </p>
+                </div>
+                <!-- Formulario -->
+                <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="space-y-6">
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="text-sm font-medium text-gray-700">Correo electrónico</label>
+                        <div class="relative mt-2">
+                            <input id="email" type="email" [(ngModel)]="email" name="email" required email
+                                #emailCtrl="ngModel" placeholder="usuario@zapopan.gob.mx" class="pl-3 h-12 w-full border-2 rounded-3xl bg-gray-50/50
+                    focus:border-purple-400 focus:ring-purple-400
+                    border-gray-200" [ngClass]="{
+               'border-red-400': emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)
+             }" />
+
+                            <!-- Mensajes -->
+                            <div *ngIf="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)"
+                                class="absolute -bottom-6 left-0 text-red-500 text-xs">
+                                <div *ngIf="emailCtrl.errors?.['required']">El correo electrónico es requerido</div>
+                                <div *ngIf="emailCtrl.errors?.['email']">El correo electrónico no es válido</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label for="password" class="text-sm font-medium text-gray-700">Contraseña</label>
+                        <div class="relative mt-2">
+                            <input id="password" [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password"
+                                name="password" required #passwordCtrl="ngModel" placeholder="Ingresa tu contraseña"
+                                class="pr-11 h-12 w-full pl-3 border-2 rounded-3xl bg-gray-50/50
+                    focus:border-purple-400 focus:ring-purple-400
+                    border-gray-200" [ngClass]="{
+               'border-red-400': passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)
+             }" />
+
+                            <!-- Toggle mostrar/ocultar -->
+                            <button type="button" (click)="togglePassword()"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                <i class="{{ showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye' }}"></i>
+                            </button>
+
+                            <!-- Mensajes -->
+                            <div *ngIf="passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)"
+                                class="absolute -bottom-6 left-0 text-red-500 text-xs">
+                                <div *ngIf="passwordCtrl.errors?.['required']">La contraseña es requerida</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recordar / Olvidé contraseña -->
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center space-x-2 select-none">
+                            <input id="remember" type="checkbox" [(ngModel)]="rememberUser" name="remember"
+                                class="h-4 w-4 border-gray-300 rounded" />
+                            <span class="text-sm font-medium text-teal-500">Recordar mi usuario</span>
+                        </label>
+
+                        <button type="button" (click)="onForgotPassword()"
+                            class="text-sm font-medium text-teal-500 hover:underline">
+                            Olvidé mi contraseña
+                        </button>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="flex justify-end">
+                        <button type="submit" [disabled]="isLoading || loginForm.invalid" class="w-auto px-5 py-2 text-sm font-semibold text-white rounded-2xl shadow-md transition-all duration-300
+                   bg-[#43bfb7] hover:bg-gradient-to-br hover:from-teal-500 hover:to-teal-500
+                   focus:outline-none focus:ring-2 focus:ring-lime-200 dark:focus:ring-lime-700
+                   disabled:opacity-50 disabled:cursor-not-allowed">
+                            {{ isLoading ? 'Ingresando...' : 'Ingresar' }}
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+            <!-- Sección derecha - Imagen o GIF -->
+            <div class="relative bg-gray-200 lg:flex flex-col items-center justify-center p-6 hidden">
+                <img src="Robot2.gif" alt="Login ilustración" class="object-contain h-90" />
+                <div class="absolute bottom-8 left-8 right-8 text-center">
+                    <p class="text-sm text-teal-500 font-medium">¡Gestiona tus trámites de forma segura y eficiente!</p>
+                    <p class="text-xs text-teal-500 mt-1">
+                        Powered by Unidad de Desarrollo 💗
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
