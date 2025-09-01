@@ -1,52 +1,43 @@
-<div class="p-6 bg-gradient-to-br from-purple-100 to-white min-h-screen space-y-6">
+<div class="p-6 min-h-screen space-y-6" [ngStyle]="{'background': 'var(--color-bg)'}">
 
   <!-- Header -->
-  <div class="bg-white rounded-lg p-6 shadow flex flex-col md:flex-row justify-between items-start md:items-center">
+  <div class="rounded-2xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center shadow-xl"
+       [ngStyle]="{'background-color': 'var(--color-primary)', 'color':'white'}">
     <div class="mb-4 md:mb-0">
-      <h1 class="text-3xl font-semibold text-gray-700">Dashboard - Catastro Municipal</h1>
-      <p class="text-gray-500">Resumen de actividades y métricas del módulo Catastro</p>
+      <h1 class="text-2xl font-semibold">Dashboard -</h1>
+      <p class="opacity-80">Resumen de actividades y métricas</p>
     </div>
-    <button (click)="goBack()" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Volver</button>
+  
   </div>
 
   <!-- Summary Cards -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <div *ngFor="let item of summaryData" class="p-4 bg-white rounded-lg shadow hover:shadow-md flex flex-col justify-between">
+    <div *ngFor="let item of summaryData" 
+         class="text-sm p-4 bg-white rounded-2xl shadow-lg hover:shadow-xl flex flex-col justify-between">
       <div class="flex justify-between items-center mb-2">
         <span class="text-gray-700 font-medium">{{item.title}}</span>
-        <span [ngClass]="item.changeType === 'increase' ? 'text-purple-200' : 'text-red-600'" class="text-sm">{{item.change}}</span>
+        <span [ngStyle]="{'color': item.changeType === 'increase' ? 'var(--color-primary)' : 'red'}"
+              class="text-sm">{{item.change}}</span>
       </div>
-      <div class="text-2xl font-bold text-gray-800">{{item.value}}</div>
+      <div class="text-sm font-bold text-gray-800">{{item.value}}</div>
     </div>
   </div>
 
   <!-- Charts Section -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    
+
     <!-- Pie Chart -->
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col items-center">
-      <h2 class="text-gray-700 font-semibold mb-2">Distribución de Trámites Catastrales</h2>
+    <div class="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center">
+      <h2 class="text-gray-700 font-semibold mb-2">Distribución de Trámites</h2>
       <div class="w-70 h-70">
-        <canvas baseChart
-          [data]="pieChart"
-          [type]="'pie'">
-        </canvas>
-      </div>
-      <div class="grid grid-cols-2 gap-2 mt-4 w-full">
-        <div *ngFor="let item of processTypeData" class="flex items-center justify-between bg-gray-50 p-2 rounded">
-          <div class="flex items-center space-x-2">
-            <span class="w-3 h-3 rounded-full" [style.backgroundColor]="item.color"></span>
-            <span class="text-sm text-gray-700">{{item.name}}</span>
-          </div>
-          <span class="text-sm font-semibold text-gray-700">{{item.value}}</span>
-        </div>
+        <canvas baseChart [data]="pieChart" [type]="'pie'"></canvas>
       </div>
     </div>
 
     <!-- Line Chart -->
-    <div class="bg-white p-4 rounded-lg shadow flex flex-col">
+    <div class="bg-white p-4 rounded-2xl shadow-lg flex flex-col">
       <h2 class="text-gray-700 font-semibold mb-2">Tendencias Mensuales</h2>
-      <div class="w-full  h-full">
+      <div class="w-full h-full">
         <canvas baseChart
           [datasets]="lineChartData"
           [labels]="lineChartLabels"
@@ -56,11 +47,11 @@
       </div>
       <div class="flex justify-center space-x-6 mt-4">
         <div class="flex items-center space-x-2">
-          <div class="w-3 h-3 rounded-full" [style.backgroundColor]="roleColors.primary"></div>
+          <div class="w-3 h-3 rounded-full" [ngStyle]="{'background-color': 'var(--color-primary)'}"></div>
           <span class="text-sm text-gray-700">Iniciados</span>
         </div>
-        <div class="flex items-center space-x-2">
-          <div class="w-3 h-3 rounded-full" [style.backgroundColor]="roleColors.accent"></div>
+        <div class="flex items-center space-x-2 ">
+          <div class="w-3 h-3 rounded-full" [ngStyle]="{'background-color': 'var(--color-accent)'}"></div>
           <span class="text-sm text-gray-700">Completados</span>
         </div>
       </div>
@@ -69,27 +60,27 @@
   </div>
 
   <!-- Recent Activity -->
- <div *ngFor="let activity of recentActivity" class="p-3 bg-gray-50 rounded-lg border border-gray-200 flex flex-col justify-between hover:shadow-sm transition">
-  <div class="mb-2">
-    <div class="flex justify-between items-center mb-1">
-      <span class="text-gray-700 font-medium">{{ activity.type }}</span>
-      <span class="text-xs text-gray-500">{{ activity.lastUpdate }}</span>
+  <div *ngFor="let activity of recentActivity" 
+       class="p-3 bg-gray-50 rounded-2xl shadow-lg border border-gray-200 flex flex-col justify-between hover:shadow-sm transition">
+    <div class="mb-2">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-gray-700 font-medium">{{ activity.type }}</span>
+        <span class="text-xs text-gray-500">{{ activity.lastUpdate }}</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-1">
+        Solicitante: <span class="font-medium">{{ activity.applicant }}</span>
+      </p>
+      <p class="text-xs text-gray-500">{{ activity.stage }}</p>
     </div>
-    <p class="text-sm text-gray-600 mb-1">
-      Solicitante: <span class="font-medium">{{ activity.applicant }}</span>
-    </p>
-    <p class="text-xs text-gray-500">{{ activity.stage }}</p>
+    <div class="flex justify-between items-center mt-2">
+      <span class="text-xs px-2 py-1 rounded text-white" 
+            [style.backgroundColor]="getPriorityIndicator(activity.priority).color">
+        {{ getPriorityIndicator(activity.priority).label }}
+      </span>
+      <span class="text-xs px-2 py-1 rounded border" 
+            [style.borderColor]="getStatusBadge(activity.status).color">
+        {{ getStatusBadge(activity.status).label }}
+      </span>
+    </div>
   </div>
-  <div class="flex justify-between items-center mt-2">
-    <span class="text-xs px-2 py-1 rounded text-white" [style.backgroundColor]="getPriorityIndicator(activity.priority).color">
-      {{ getPriorityIndicator(activity.priority).label }}
-    </span>
-    <span class="text-xs px-2 py-1 rounded border" [style.borderColor]="getStatusBadge(activity.status).color">
-      {{ getStatusBadge(activity.status).label }}
-    </span>
-  </div>
-</div>
-
-
-
 </div>

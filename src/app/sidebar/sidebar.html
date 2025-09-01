@@ -1,0 +1,22 @@
+<aside 
+  [ngClass]="{ 'w-64': !collapsed, 'w-16': collapsed }"
+  class="h-screen bg-white border-r border-gray-200 shadow-lg transition-all duration-300 overflow-hidden rounded-r-3xl">
+  
+  <!-- Menú -->
+  <nav class="flex flex-col gap-2 p-2">
+    <button class="flex items-center gap-3 p-2 rounded-full hover:bg-gray-100 transition">
+      <i class="fa-regular fa-house"></i>
+      <span *ngIf="!collapsed" class="font-medium">Dashboard</span>
+    </button>
+
+    <button class="flex items-center gap-3 p-2 rounded-full hover:bg-gray-100 transition">
+      <i class="fa-regular fa-file-lines"></i>
+      <span *ngIf="!collapsed" class="font-medium">Trámites</span>
+    </button>
+
+    <!-- Más botones... -->
+  </nav>
+
+</aside>
+
+

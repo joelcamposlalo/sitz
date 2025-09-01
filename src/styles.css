@@ -1,2 +1,38 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
+
+
+:root {
+  --color-primary:#9783A9; 
+  --color-secondary: #ff4d4d;
+  --color-accent: #facc15;
+}
+
+
+.dir-catastro {
+  --color-primary: #9333ea;  
+  --color-secondary: #581c87;
+  --color-accent: #c084fc;
+}
+
+
+.dir-padron {
+  --color-primary: #db2777;  
+  --color-secondary: #9d174d;
+  --color-accent: #f472b6;
+}
+
+
+.dir-construccion {
+  --color-primary: #16a34a;  
+  --color-secondary: #065f46;
+  --color-accent: #6ee7b7;
+}
+
+
+.dir-ordenamiento {
+  --color-primary: #22c55e;  
+  --color-secondary: #15803d;
+  --color-accent: #86efac;
+}
+

@@ -1,0 +1,49 @@
+<header class="flex items-center justify-between px-4 py-2 bg-white shadow-md relative z-20">
+
+  
+  <div class="flex items-center space-x-4">
+   
+    <button (click)="onToggleSidebar()" class="p-2 rounded hover:bg-gray-100">
+  <i class="fas fa-bars text-xl text-gray-700"></i>
+</button>
+
+    <div class="flex items-center space-x-2 rounded-xl"  [ngStyle]="{'background-color': 'var(--color-primary)', 'color':'white'}">
+      <img src="zapopanLogo.png" alt="Logo" class="w-12 h-12 object-contain" />
+    </div>
+
+    <div class="flex flex-col leading-tight">
+      <span class="text-xl font-bold text-gray-800 tracking-wide">SITZ</span>
+      <span class="text-xs text-gray-500">Sistema Integral de Trámites Zapopan</span>
+    </div>
+  </div>
+
+  
+  <div class="flex items-center space-x-4">
+   
+    <div class="relative">
+      <input 
+        type="text" 
+        placeholder="Buscar..." 
+        class="pl-8 pr-3 py-1.5 rounded-2xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary)] text-sm"
+      />
+      <i class="fas fa-search absolute left-2 top-2 text-gray-400"></i>
+    </div>
+
+    <button class="relative p-2 rounded-full hover:bg-gray-100">
+      <i class="fas fa-bell text-gray-600"></i>
+      <span class="absolute top-1 right-1 bg-red-500 text-white text-xs px-1.5 rounded-full">3</span>
+    </button>
+
+    
+    <div class="relative" (click)="toggleUserMenu()">
+     <img src="https://avatars.dicebear.com/api/avataaars/miusuario.svg" alt="Avatar Animal" class="w-9 h-9 rounded-full" />
+
+
+      
+      <div *ngIf="userMenuOpen" class="absolute right-0 mt-2 w-40 bg-white border rounded-lg shadow-lg py-2">
+        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Administrador</a>
+        <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Cerrar sesión</a>
+      </div>
+    </div>
+  </div>
+</header>

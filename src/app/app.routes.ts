@@ -1,11 +1,18 @@
 // src/app/app.routes.ts
 import { Routes } from '@angular/router';
-import { LoginComponent } from './login/login';         // <-- revisa que exista src/app/login/login.ts
-import { DashboardComponent } from './dashboard/dashboard'; 
+import { LoginComponent } from './login/login';
+import { DashboardComponent } from './dashboard/dashboard';
+import { LayoutDashboard } from './layout/layout';
 
 export const routes: Routes = [
-  { path: 'login', component: LoginComponent },
-  { path: 'dashboard', component: DashboardComponent },
   { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: '**', redirectTo: 'login' }
+  { path: 'login', component: LoginComponent },
+  {
+    path: '',
+    component: LayoutDashboard,
+    children: [
+      { path: 'dashboard', component: DashboardComponent }
+    ]
+  }
 ];
+

@@ -10,7 +10,7 @@ export class Authservice {
   constructor(private http: HttpClient) { }
 
   login(email: string, password: string) {
-    return this.http.get('http://10.20.17.2:3000/users');
+    return this.http.get('http://10.20.79.148:3000/users');
   }
 
   logout() {
