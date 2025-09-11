@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -10,14 +10,13 @@ import { CommonModule } from '@angular/common';
 export class HeaderComponent {
   userMenuOpen = false;
 
-  onToggleSidebar() {
-    // Dispara evento al layout para ocultar sidebar
-    const event = new CustomEvent('toggleSidebar');
-    window.dispatchEvent(event);
+  @Output() onToggleSidebar = new EventEmitter<void>();
+
+  toggleSidebarClick() {
+    this.onToggleSidebar.emit(); 
   }
 
   toggleUserMenu() {
     this.userMenuOpen = !this.userMenuOpen;
   }
 }
-

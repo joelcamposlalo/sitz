@@ -1,86 +1,119 @@
-<div class="p-6 min-h-screen space-y-6" [ngStyle]="{'background': 'var(--color-bg)'}">
-
-  <!-- Header -->
-  <div class="rounded-2xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center shadow-xl"
-       [ngStyle]="{'background-color': 'var(--color-primary)', 'color':'white'}">
-    <div class="mb-4 md:mb-0">
-      <h1 class="text-2xl font-semibold">Dashboard -</h1>
+<div class="space-y-6">
+  <!-- Header interno del dashboard -->
+  <div class="rounded-2xl p-6 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center"
+    [ngStyle]="{'background-color': 'var(--color-primary)', 'color':'white'}">
+    <div>
+      <h1 class="text-2xl font-semibold">Dashboard</h1>
       <p class="opacity-80">Resumen de actividades y métricas</p>
     </div>
-  
   </div>
 
   <!-- Summary Cards -->
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <div *ngFor="let item of summaryData" 
-         class="text-sm p-4 bg-white rounded-2xl shadow-lg hover:shadow-xl flex flex-col justify-between">
+    <div *ngFor="let item of summaryData"
+      class="p-4 bg-white rounded-2xl shadow-lg hover:shadow-xl flex flex-col justify-between">
       <div class="flex justify-between items-center mb-2">
         <span class="text-gray-700 font-medium">{{item.title}}</span>
-        <span [ngStyle]="{'color': item.changeType === 'increase' ? 'var(--color-primary)' : 'red'}"
-              class="text-sm">{{item.change}}</span>
+        <span [ngStyle]="{'color': item.changeType === 'increase' ? 'var(--color-primary)' : 'red'}">
+          {{item.change}}
+        </span>
       </div>
-      <div class="text-sm font-bold text-gray-800">{{item.value}}</div>
+      <div class="text-lg font-bold text-gray-800">{{item.value}}</div>
     </div>
   </div>
 
-  <!-- Charts Section -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-    <!-- Pie Chart -->
-    <div class="bg-white p-4 rounded-lg shadow-lg flex flex-col items-center">
-      <h2 class="text-gray-700 font-semibold mb-2">Distribución de Trámites</h2>
-      <div class="w-70 h-70">
-        <canvas baseChart [data]="pieChart" [type]="'pie'"></canvas>
-      </div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+  <!-- Pie Chart -->
+  <div class="bg-white p-4 rounded-2xl shadow-lg flex flex-col items-center">
+    <h2 class="text-gray-700 font-semibold mb-2">Distribución de Trámites</h2>
+    <div class="w-72 h-72">
+      <canvas baseChart [data]="pieChart" [type]="'pie'"></canvas>
     </div>
-
-    <!-- Line Chart -->
-    <div class="bg-white p-4 rounded-2xl shadow-lg flex flex-col">
-      <h2 class="text-gray-700 font-semibold mb-2">Tendencias Mensuales</h2>
-      <div class="w-full h-full">
-        <canvas baseChart
-          [datasets]="lineChartData"
-          [labels]="lineChartLabels"
-          [options]="lineChartOptions"
-          [type]="lineChartType">
-        </canvas>
-      </div>
-      <div class="flex justify-center space-x-6 mt-4">
-        <div class="flex items-center space-x-2">
-          <div class="w-3 h-3 rounded-full" [ngStyle]="{'background-color': 'var(--color-primary)'}"></div>
-          <span class="text-sm text-gray-700">Iniciados</span>
-        </div>
-        <div class="flex items-center space-x-2 ">
-          <div class="w-3 h-3 rounded-full" [ngStyle]="{'background-color': 'var(--color-accent)'}"></div>
-          <span class="text-sm text-gray-700">Completados</span>
-        </div>
-      </div>
-    </div>
-
   </div>
+
+  <!-- Line Chart -->
+  <div class="bg-white p-4 rounded-2xl shadow-lg flex flex-col">
+    <h2 class="text-gray-700 font-semibold mb-2">Tendencias Mensuales</h2>
+    <div class="w-full h-64">
+      <canvas baseChart [datasets]="lineChartData" [labels]="lineChartLabels"
+        [options]="lineChartOptions" [type]="lineChartType">
+      </canvas>
+    </div>
+    <div class="flex justify-center space-x-6 mt-4">
+      <div class="flex items-center space-x-2">
+        <div class="w-3 h-3 rounded-full" [ngStyle]="{'background-color': roleColors.primary}"></div>
+        <span class="text-sm text-gray-700">Iniciados</span>
+      </div>
+      <div class="flex items-center space-x-2 ">
+        <div class="w-3 h-3 rounded-full" [ngStyle]="{'background-color': roleColors.accent}"></div>
+        <span class="text-sm text-gray-700">Completados</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Performance by Department -->
+  <div class="bg-white p-4 rounded-2xl shadow-lg">
+    <div class="mb-4">
+      <h2 class="text-gray-700 font-semibold">Rendimiento por Tipo de Trámite</h2>
+      <p class="text-gray-500 text-sm">Eficiencia y tiempo promedio</p>
+    </div>
+    
+    <div class="space-y-4">
+      <div *ngFor="let dept of performanceData" class="space-y-2">
+        <!-- Título y métricas -->
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-gray-700">{{ dept.department }}</span>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs text-gray-500">{{ dept.efficiency }}%</span>
+            <span class="text-xs text-gray-500">{{ dept.timeAvg }}d</span>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div class="w-full bg-gray-200 rounded-full h-2">
+          <div 
+            class="h-2 rounded-full transition-all duration-300"
+            [ngStyle]="{'width': dept.efficiency + '%', 'background': 'linear-gradient(to right, ' + roleColors.primary + ', ' + roleColors.accent + ')'}"
+          ></div>
+        </div>
+
+        <!-- Labels debajo de la barra -->
+        <div class="flex justify-between text-xs text-gray-500">
+          <span>Eficiencia</span>
+          <span>Tiempo promedio: {{ dept.timeAvg }} días</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
 
   <!-- Recent Activity -->
-  <div *ngFor="let activity of recentActivity" 
-       class="p-3 bg-gray-50 rounded-2xl shadow-lg border border-gray-200 flex flex-col justify-between hover:shadow-sm transition">
-    <div class="mb-2">
-      <div class="flex justify-between items-center mb-1">
-        <span class="text-gray-700 font-medium">{{ activity.type }}</span>
-        <span class="text-xs text-gray-500">{{ activity.lastUpdate }}</span>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div *ngFor="let activity of recentActivity"
+      class="p-3 bg-gray-50 rounded-2xl shadow-lg  flex flex-col justify-between hover:shadow-sm transition">
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-gray-700 font-medium">{{ activity.type }}</span>
+          <span class="text-xs text-gray-500">{{ activity.lastUpdate }}</span>
+        </div>
+        <p class="text-sm text-gray-600">Solicitante: <b>{{ activity.applicant }}</b></p>
+        <p class="text-xs text-gray-500">{{ activity.stage }}</p>
       </div>
-      <p class="text-sm text-gray-600 mb-1">
-        Solicitante: <span class="font-medium">{{ activity.applicant }}</span>
-      </p>
-      <p class="text-xs text-gray-500">{{ activity.stage }}</p>
-    </div>
-    <div class="flex justify-between items-center mt-2">
-      <span class="text-xs px-2 py-1 rounded text-white" 
-            [style.backgroundColor]="getPriorityIndicator(activity.priority).color">
-        {{ getPriorityIndicator(activity.priority).label }}
-      </span>
-      <span class="text-xs px-2 py-1 rounded border" 
-            [style.borderColor]="getStatusBadge(activity.status).color">
-        {{ getStatusBadge(activity.status).label }}
-      </span>
+      <div class="flex justify-between items-center mt-2">
+        <span class="text-xs px-2 py-1 rounded text-white"
+          [style.backgroundColor]="getPriorityIndicator(activity.priority).color">
+          {{ getPriorityIndicator(activity.priority).label }}
+        </span>
+        <span class="text-xs px-2 py-1 rounded border"
+          [style.borderColor]="getStatusBadge(activity.status).color">
+          {{ getStatusBadge(activity.status).label }}
+        </span>
+      </div>
     </div>
   </div>
 </div>

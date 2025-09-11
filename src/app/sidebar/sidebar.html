@@ -1,22 +1,36 @@
-<aside 
-  [ngClass]="{ 'w-64': !collapsed, 'w-16': collapsed }"
-  class="h-screen bg-white border-r border-gray-200 shadow-lg transition-all duration-300 overflow-hidden rounded-r-3xl">
-  
-  <!-- Menú -->
-  <nav class="flex flex-col gap-2 p-2">
-    <button class="flex items-center gap-3 p-2 rounded-full hover:bg-gray-100 transition">
-      <i class="fa-regular fa-house"></i>
-      <span *ngIf="!collapsed" class="font-medium">Dashboard</span>
-    </button>
+<aside [ngClass]="{ 'w-64': !collapsed, 'w-16': collapsed }"
+  class="h-[93vh] bg-white border-r border-gray-200 shadow-lg transition-all duration-300 overflow-hidden rounded-r-3xl flex flex-col">
 
-    <button class="flex items-center gap-3 p-2 rounded-full hover:bg-gray-100 transition">
-      <i class="fa-regular fa-file-lines"></i>
-      <span *ngIf="!collapsed" class="font-medium">Trámites</span>
-    </button>
+  <nav class="flex flex-col gap-2 p-2 overflow-y-auto flex-1">
+    <ng-container *ngFor="let item of menuItems">
+      <div>
+        <button (click)="toggleMenu(item)"
+          class="flex items-center justify-between w-full p-2 rounded-full hover:bg-gray-200 transition"
+          [ngClass]="{'bg-gray-300 text-black': activeView === item.id}">
+          <div class="flex items-center gap-3">
+            <i [class]="item.icon"></i>
+            <span *ngIf="!collapsed" class="font-medium">{{ item.label }}</span>
+          </div>
+          <i *ngIf="!collapsed && item.submenu" class="fa-solid fa-chevron-down transition-transform duration-200"
+            [ngClass]="{'rotate-180': expandedMenus.includes(item.id)}"></i>
+        </button>
 
-    <!-- Más botones... -->
+        <div *ngIf="!collapsed && item.submenu && expandedMenus.includes(item.id)" class="ml-6 mt-1 space-y-1">
+          <button *ngFor="let sub of item.submenu" (click)="setActiveView(sub.id)"
+            class="flex items-center gap-3 p-2 rounded-full hover:bg-gray-100 transition w-full"
+            [ngClass]="{'bg-gray-300 text-black': activeView === sub.id}">
+            <i [class]="sub.icon"></i>
+            <span>{{ sub.label }}</span>
+          </button>
+        </div>
+      </div>
+    </ng-container>
   </nav>
-
+  
+  <div *ngIf="!collapsed" class="p-4 border-t border-gray-200">
+    <div class="px-3 py-2 rounded-3xl text-xs font-medium text-white text-center"
+      [style.backgroundColor]="roleColors.primary">
+       {{ roleName }}
+    </div>
+  </div>
 </aside>
-
-

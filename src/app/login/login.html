@@ -2,25 +2,25 @@
     <div class="w-full max-w-5xl shadow-2xl/40 border-0 overflow-hidden rounded-xl bg-white">
         <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[600px]">
 
-            <!-- Sección izquierda - Formulario -->
+
             <div class="p-8 lg:p-12 bg-white flex flex-col justify-center">
 
-                <!-- Logo -->
+
                 <div class="flex justify-center mb-2">
-                    <img src="zapopan1.png" alt="Logotipo" class="w-50 h-20 object-contain rounded-xl" />
+                    <img src="zapopan1.png" alt="Logotipo" class="w-65 h-30 object-contain rounded-xl" />
                 </div>
 
-                <!-- Texto -->
+
                 <div class="text-center mb-5">
                     <h1 class="text-xl font-bold text-gray-700">SISTEMA INTEGRAL DE TRÁMITES ZAPOPAN (SITZ)</h1>
                     <p class="text-xl tracking-wider text-gray-400 font-medium">
 
                     </p>
                 </div>
-                <!-- Formulario -->
+
                 <form (ngSubmit)="onSubmit()" #loginForm="ngForm" class="space-y-6">
 
-                    <!-- Email -->
+
                     <div>
                         <label for="email" class="text-sm font-medium text-gray-700">Correo electrónico</label>
                         <div class="relative mt-2">
@@ -31,7 +31,7 @@
                'border-red-400': emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)
              }" />
 
-                            <!-- Mensajes -->
+
                             <div *ngIf="emailCtrl.invalid && (emailCtrl.dirty || emailCtrl.touched)"
                                 class="absolute -bottom-6 left-0 text-red-500 text-xs">
                                 <div *ngIf="emailCtrl.errors?.['required']">El correo electrónico es requerido</div>
@@ -40,7 +40,7 @@
                         </div>
                     </div>
 
-                    <!-- Password -->
+
                     <div>
                         <label for="password" class="text-sm font-medium text-gray-700">Contraseña</label>
                         <div class="relative mt-2">
@@ -52,13 +52,12 @@
                'border-red-400': passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)
              }" />
 
-                            <!-- Toggle mostrar/ocultar -->
                             <button type="button" (click)="togglePassword()"
                                 class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
                                 <i class="{{ showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye' }}"></i>
                             </button>
 
-                            <!-- Mensajes -->
+
                             <div *ngIf="passwordCtrl.invalid && (passwordCtrl.dirty || passwordCtrl.touched)"
                                 class="absolute -bottom-6 left-0 text-red-500 text-xs">
                                 <div *ngIf="passwordCtrl.errors?.['required']">La contraseña es requerida</div>
@@ -66,7 +65,6 @@
                         </div>
                     </div>
 
-                    <!-- Recordar / Olvidé contraseña -->
                     <div class="flex items-center justify-between">
                         <label class="flex items-center space-x-2 select-none">
                             <input id="remember" type="checkbox" [(ngModel)]="rememberUser" name="remember"
@@ -80,7 +78,7 @@
                         </button>
                     </div>
 
-                    <!-- Submit -->
+
                     <div class="flex justify-end">
                         <button type="submit" [disabled]="isLoading || loginForm.invalid" class="w-auto px-5 py-2 text-sm font-semibold text-white rounded-2xl shadow-md transition-all duration-300
                    bg-[#43bfb7] hover:bg-gradient-to-br hover:from-teal-500 hover:to-teal-500
@@ -92,7 +90,7 @@
                 </form>
 
             </div>
-            <!-- Sección derecha - Imagen o GIF -->
+
             <div class="relative bg-gray-200 lg:flex flex-col items-center justify-center p-6 hidden">
                 <img src="Robot2.gif" alt="Login ilustración" class="object-contain h-90" />
                 <div class="absolute bottom-8 left-8 right-8 text-center">
@@ -100,6 +98,32 @@
                     <p class="text-xs text-teal-500 mt-1">
                         Powered by Unidad de Desarrollo 💗
                     </p>
+                </div>
+            </div>
+
+
+            <div *ngIf="showForgotPasswordModal"
+                class="fixed inset-0 bg-gray-900/80 flex items-center justify-center z-50">
+                <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-6 transform transition-all duration-300 ease-out
+              scale-95 opacity-0 animate-[fadeInScale_0.3s_ease-out_forwards]">
+                    <h2 class="text-lg font-semibold text-gray-700 mb-4">Recuperar Contraseña</h2>
+                    <p class="text-sm text-gray-500 mb-4">
+                        Ingresa tu correo electrónico y te enviaremos instrucciones para restablecer tu contraseña.
+                    </p>
+
+                    <input type="email" [(ngModel)]="recoveryEmail" placeholder="correo@zapopan.gob.mx"
+                        class="w-full px-3 py-2 border-2 rounded-3xl border-gray-200 focus:border-teal-500 focus:ring focus:ring-teal-200 mb-4" />
+
+                    <div class="flex justify-end gap-3">
+                        <button type="button" (click)="closeForgotPassword()"
+                            class="px-4 py-2 rounded-3xl text-gray-600 hover:bg-gray-100">
+                            Cancelar
+                        </button>
+                        <button type="button" (click)="sendRecoveryEmail()"
+                            class="px-4 py-2 rounded-3xl bg-teal-500 text-white hover:bg-teal-600">
+                            Enviar
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

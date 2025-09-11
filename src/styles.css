@@ -36,3 +36,17 @@
   --color-accent: #86efac;
 }
 
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-\[fadeInScale_0\.3s_ease-out_forwards\] {
+  animation: fadeInScale 0.3s ease-out forwards;
+}

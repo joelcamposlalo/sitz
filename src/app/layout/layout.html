@@ -1,13 +1,19 @@
-<div class="flex flex-col h-screen">
-  <!-- Header -->
-  <app-header (onToggleSidebar)="toggleSidebar()"></app-header>
-<div class="flex">
-  <app-sidebar [collapsed]="collapsedSidebar"></app-sidebar>
+<div class="h-screen flex flex-col">
 
-    <!-- Contenido -->
-    <main class="flex-1 p-6 bg-gray-50 overflow-y-auto">
+  <app-header (onToggleSidebar)="toggleSidebar()" class="fixed top-0 left-0 right-0 z-20 shadow-md">
+  </app-header>
+
+
+  <div class="flex flex-1 pt-16">
+
+    <app-sidebar [collapsed]="collapsedSidebar" class="fixed top-16 left-0 bottom-0 z-10">
+    </app-sidebar>
+
+
+    <main class="flex-1 p-6 bg-gray-50 overflow-y-auto transition-all duration-300"
+      [ngClass]="{ 'ml-64': !collapsedSidebar, 'ml-16': collapsedSidebar }">
       <router-outlet></router-outlet>
     </main>
+
   </div>
 </div>
-
